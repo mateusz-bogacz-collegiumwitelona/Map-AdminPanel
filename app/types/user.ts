@@ -27,3 +27,9 @@ export type UserListItem = {
   createdAt: string;
   updatedAt?: string | null;
 };
+
+export type UserBanDetailResponse = {
+  isBanned: boolean;
+  bannedUntil: string | null;
+  bannedReason: string | null;
+};

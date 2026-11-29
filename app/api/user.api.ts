@@ -1,5 +1,10 @@
 import type { ApiResult, PagedResult } from "~/types/api";
-import type { UserDetailResponse, UserListItem, UserListParam } from "~/types/user";
+import type {
+  UserBanDetailResponse,
+  UserDetailResponse,
+  UserListItem,
+  UserListParam,
+} from "~/types/user";
 import { api } from "~/api/client";
 
 export async function getUsers(
@@ -28,6 +33,15 @@ export async function getUserDetail(
 ): Promise<UserDetailResponse> {
   const { data } = await api.get<ApiResult<UserDetailResponse>>(
     `api/user/detail/${userId}`,
+  );
+  return data.data;
+}
+
+export async function getUserBanDetail(
+  userId: string,
+) : Promise<UserBanDetailResponse> {
+  const { data } = await api.get<ApiResult<UserBanDetailResponse>>(
+    `api/user/detail/${userId}/ban`,
   );
   return data.data;
 }
