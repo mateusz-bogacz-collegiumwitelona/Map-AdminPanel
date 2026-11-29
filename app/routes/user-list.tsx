@@ -39,7 +39,7 @@ export default function UserList() {
   const [showFilters, setShowFilters] = useState(false);
 
   const debounceSearch = useDebounce(searchTerm, 300);
-  
+
   const {
     data,
     isLoading,
@@ -78,13 +78,18 @@ export default function UserList() {
         }),
         columnHelper.accessor("role", {
           header: "Rola",
-          cell: (info) => <UserRoleBadge role={info.getValue()} />
+          cell: (info) => <UserRoleBadge role={info.getValue()} />,
         }),
         columnHelper.accessor("isBanned", {
           header: "Status konta",
           cell: (info) => {
             const row = info.row.original;
-            return <UserStatusBadge isBanned={row.isBanned} bannedUntil={row.bannedUntil} />;
+            return (
+              <UserStatusBadge
+                isBanned={row.isBanned}
+                bannedUntil={row.bannedUntil}
+              />
+            );
           },
         }),
         columnHelper.accessor("createdAt", {

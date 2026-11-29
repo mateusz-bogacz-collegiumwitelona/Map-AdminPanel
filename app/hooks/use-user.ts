@@ -5,13 +5,14 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import {
+  banUser,
   getUserBanDetail,
   getUserDetail,
   getUserReportList,
   getUsers,
   unbanUser,
 } from "~/api/user.api";
-import type { UserListParam } from "~/types/user";
+import type { BanUserRequest, UserListParam } from "~/types/user";
 import type { SimpleListParams } from "~/types/list";
 
 export const userKeys = {
@@ -66,6 +67,18 @@ export function useUnbanUserMutation() {
     mutationFn: (userId: string) => unbanUser(userId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: userKeys.all });
+    },
+  });
+}
+
+export function useBanUserMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: BanUserRequest) => banUser(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: userKeys.all });
+      queryClient.invalidateQueries({ queryKey: ["reports"] });
     },
   });
 }

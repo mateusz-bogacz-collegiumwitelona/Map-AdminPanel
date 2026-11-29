@@ -1,9 +1,11 @@
 import type { ApiResult, PagedResult } from "~/types/api";
 import type {
+  BanUserRequest,
   UserBanDetailResponse,
   UserDetailResponse,
   UserListItem,
-  UserListParam, UserReportListItem
+  UserListParam,
+  UserReportListItem,
 } from "~/types/user";
 import { api } from "~/api/client";
 import type { SimpleListParams } from "~/types/list";
@@ -40,7 +42,7 @@ export async function getUserDetail(
 
 export async function getUserBanDetail(
   userId: string,
-) : Promise<UserBanDetailResponse> {
+): Promise<UserBanDetailResponse> {
   const { data } = await api.get<ApiResult<UserBanDetailResponse>>(
     `api/user/detail/${userId}/ban`,
   );
@@ -49,8 +51,8 @@ export async function getUserBanDetail(
 
 export async function getUserReportList(
   userId: string,
-  params: SimpleListParams
-) : Promise<PagedResult<UserReportListItem>> {
+  params: SimpleListParams,
+): Promise<PagedResult<UserReportListItem>> {
   const { data } = await api.get<ApiResult<PagedResult<UserReportListItem>>>(
     `api/user/detail/${userId}/report`,
     {
@@ -65,6 +67,14 @@ export async function getUserReportList(
   return data.data;
 }
 
-export async function unbanUser(userId: string) : Promise<void> {
+export async function unbanUser(userId: string): Promise<void> {
   await api.post<ApiResult>(`api/ban/unban/${userId}`);
+}
+
+export async function banUser(payload: BanUserRequest): Promise<void> {
+  await api.post<ApiResult>("api/ban/ban", {
+    userId: payload.userId,
+    reason: payload.reason.trim(),
+    duration: payload.duration,
+  });
 }

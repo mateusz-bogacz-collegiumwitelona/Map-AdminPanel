@@ -1,4 +1,4 @@
-export function LoadingBanner () {
+export function LoadingBanner() {
   return (
     <div className="rounded-lg border bg-card p-5 shadow-xs sm:p-6">
       <div className="flex animate-pulse flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

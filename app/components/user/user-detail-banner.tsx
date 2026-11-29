@@ -1,9 +1,4 @@
-import {
-  Globe,
-  Lock,
-  Mail,
-  User as UserIcon,
-} from "lucide-react";
+import { Globe, Lock, Mail, User as UserIcon } from "lucide-react";
 import { useGetUserDetail } from "~/hooks/use-user";
 import { QueryErrorBanner } from "~/components/basic/query-error-banner";
 import { LoadingBanner } from "~/components/basic/loading-banner";
@@ -15,7 +10,6 @@ type UserDetailBannerProps = {
 
 export function UserDetailBanner({ userId }: UserDetailBannerProps) {
   const { data: user, isLoading, isError, error } = useGetUserDetail(userId);
-
 
   if (isLoading) {
     return <LoadingBanner />;

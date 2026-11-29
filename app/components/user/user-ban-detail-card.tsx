@@ -4,6 +4,7 @@ import {
   CalendarClock,
   CheckCircle2,
   FileText,
+  ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
 import { QueryErrorBanner } from "~/components/basic/query-error-banner";
@@ -12,6 +13,7 @@ import { Button } from "~/components/ui/button";
 import { UnbanUserDialog } from "~/components/user/unban-user-dialog";
 import { useGetUserBanDetail } from "~/hooks/use-user";
 import { formatDateTime } from "~/lib/date";
+import { BanUserDialog } from "~/components/user/ban-user-dialog";
 
 type UserBanDetailCardProps = {
   userId: string;
@@ -20,6 +22,7 @@ type UserBanDetailCardProps = {
 export function UserBanDetailCard({ userId }: UserBanDetailCardProps) {
   const { data: ban, isLoading, isError, error } = useGetUserBanDetail(userId);
 
+  const [banDialogOpen, setBanDialogOpen] = useState(false);
   const [unbanDialogOpen, setUnbanDialogOpen] = useState(false);
 
   if (isLoading) {
@@ -37,12 +40,40 @@ export function UserBanDetailCard({ userId }: UserBanDetailCardProps) {
 
   if (!ban.isBanned) {
     return (
-      <div className="flex justify-end">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700">
-          <CheckCircle2 className="h-3.5 w-3.5" />
-          Konto aktywne (brak blokady)
-        </span>
-      </div>
+      <>
+        <section
+          aria-label="Status konta i moderacja"
+          className="rounded-lg border bg-card p-5 text-card-foreground shadow-xs"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-foreground">
+              Status konta
+            </h2>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Aktywny
+            </span>
+          </div>
+
+          <div className="mt-4 border-t pt-4">
+            <Button
+              type="button"
+              variant="destructive"
+              className="w-full gap-2"
+              onClick={() => setBanDialogOpen(true)}
+            >
+              <ShieldAlert className="h-4 w-4" />
+              Zablokuj użytkownika
+            </Button>
+          </div>
+        </section>
+
+        <BanUserDialog
+          userId={userId}
+          open={banDialogOpen}
+          onOpenChange={setBanDialogOpen}
+        />
+      </>
     );
   }
 

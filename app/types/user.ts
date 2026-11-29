@@ -42,3 +42,9 @@ export type UserReportListItem = {
   createdAt: string;
   resolvedAt?: string | null;
 };
+
+export type BanUserRequest = {
+  userId: string;
+  reason: string;
+  duration: string | null;
+};

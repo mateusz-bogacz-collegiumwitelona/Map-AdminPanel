@@ -4,8 +4,8 @@ import { ArrowLeft } from "lucide-react";
 import { UserBanDetailCard } from "~/components/user/user-ban-detail-card";
 import { UserReportList } from "~/components/user/user-report-list";
 
-export default function UserDetail(){
-  const {userId} = useParams<{userId:string}>();
+export default function UserDetail() {
+  const { userId } = useParams<{ userId: string }>();
 
   if (!userId) return null;
 
