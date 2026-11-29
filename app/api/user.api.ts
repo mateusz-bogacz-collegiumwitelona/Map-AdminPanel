@@ -3,9 +3,10 @@ import type {
   UserBanDetailResponse,
   UserDetailResponse,
   UserListItem,
-  UserListParam,
+  UserListParam, UserReportListItem
 } from "~/types/user";
 import { api } from "~/api/client";
+import type { SimpleListParams } from "~/types/list";
 
 export async function getUsers(
   params: UserListParam,
@@ -42,6 +43,24 @@ export async function getUserBanDetail(
 ) : Promise<UserBanDetailResponse> {
   const { data } = await api.get<ApiResult<UserBanDetailResponse>>(
     `api/user/detail/${userId}/ban`,
+  );
+  return data.data;
+}
+
+export async function getUserReportList(
+  userId: string,
+  params: SimpleListParams
+) : Promise<PagedResult<UserReportListItem>> {
+  const { data } = await api.get<ApiResult<PagedResult<UserReportListItem>>>(
+    `api/user/detail/${userId}/report`,
+    {
+      params: {
+        pageNumber: params.pageNumber,
+        pageSize: params.pageSize,
+        sortBy: params.sortBy || undefined,
+        sortDescending: params.sortDescending,
+      },
+    },
   );
   return data.data;
 }

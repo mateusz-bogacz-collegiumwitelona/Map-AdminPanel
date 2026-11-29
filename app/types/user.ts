@@ -1,4 +1,5 @@
 import type { BasicListParams } from "~/types/list";
+import type { ReportStatus } from "~/types/report";
 
 export type UserSortField =
   "createdAt" | "updatedAt" | "firstName" | "lastName" | "email";
@@ -32,4 +33,12 @@ export type UserBanDetailResponse = {
   isBanned: boolean;
   bannedUntil: string | null;
   bannedReason: string | null;
+};
+
+export type UserReportListItem = {
+  id: string;
+  reason: string;
+  status: ReportStatus;
+  createdAt: string;
+  resolvedAt?: string | null;
 };

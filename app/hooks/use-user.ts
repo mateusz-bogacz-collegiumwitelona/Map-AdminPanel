@@ -1,12 +1,21 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { getUserBanDetail, getUserDetail, getUsers } from "~/api/user.api";
+import {
+  getUserBanDetail,
+  getUserDetail,
+  getUserReportList,
+  getUsers,
+} from "~/api/user.api";
 import type { UserListParam } from "~/types/user";
+import { reportKeys } from "~/hooks/use-reports";
+import type { SimpleListParams } from "~/types/list";
 
 export const userKeys = {
   all: ["user"] as const,
   list: (params: UserListParam) => [...userKeys.all, "list", params] as const,
   detail: (userId: string) => [...userKeys.all, "user", userId] as const,
   banDetail: (userId: string) => [...userKeys.all, "userBan", userId] as const,
+  reportList: (userId: string, params: SimpleListParams) =>
+    [...userKeys.all, "userReport", userId, params] as const,
 };
 
 export function useUserList(params: UserListParam) {
@@ -30,5 +39,17 @@ export function useGetUserBanDetail(userId: string | null) {
     queryKey: userKeys.banDetail(userId ?? ""),
     queryFn: () => getUserBanDetail(userId!),
     enabled: Boolean(userId),
+  });
+}
+
+export function useGetUserReportList(
+  userId: string | null,
+  params: SimpleListParams,
+) {
+  return useQuery({
+    queryKey: userKeys.reportList(userId ?? "", params),
+    queryFn: () => getUserReportList(userId!, params),
+    enabled: Boolean(userId),
+    placeholderData: keepPreviousData,
   });
 }

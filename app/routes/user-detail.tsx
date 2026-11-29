@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 import { UserDetailBanner } from "~/components/user/user-detail-banner";
 import { ArrowLeft } from "lucide-react";
 import { UserBanDetailCard } from "~/components/user/user-ban-detail-card";
+import { UserReportList } from "~/components/user/user-report-list";
 
 export default function UserDetail(){
   const {userId} = useParams<{userId:string}>();
@@ -24,14 +25,13 @@ export default function UserDetail(){
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          {/* Tu se coś wsadzę */}
+          <UserReportList userId={userId} />
         </div>
 
         <aside className="lg:col-span-1">
           <UserBanDetailCard userId={userId} />
         </aside>
       </div>
-
     </main>
   );
 }
