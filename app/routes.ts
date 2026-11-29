@@ -10,5 +10,6 @@ export default [
   layout("routes/protected.tsx", [
     index("routes/home.tsx"),
     route("reports", "routes/report-list.tsx"),
+    route("user/:userId", "routes/user-detail.tsx"),
   ]),
 ] satisfies RouteConfig;

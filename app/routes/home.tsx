@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { ArrowRight, Clock, Flag, ShieldAlert } from "lucide-react";
 import { buttonVariants } from "~/components/ui/button";
 import { useReportsList } from "~/hooks/use-reports";
-import { QueryErrorBanner } from "~/components/error/query-error-banner";
+import { QueryErrorBanner } from "~/components/basic/query-error-banner";
 import { formatDateTime } from "~/lib/date";
 
 export function meta() {
