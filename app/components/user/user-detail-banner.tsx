@@ -2,12 +2,12 @@ import {
   Globe,
   Lock,
   Mail,
-  Shield,
   User as UserIcon,
 } from "lucide-react";
 import { useGetUserDetail } from "~/hooks/use-user";
 import { QueryErrorBanner } from "~/components/basic/query-error-banner";
 import { LoadingBanner } from "~/components/basic/loading-banner";
+import { UserRoleBadge } from "~/components/user/user-role-badges";
 
 type UserDetailBannerProps = {
   userId: string;
@@ -18,9 +18,7 @@ export function UserDetailBanner({ userId }: UserDetailBannerProps) {
 
 
   if (isLoading) {
-    return (
-      LoadingBanner()
-    );
+    return <LoadingBanner />;
   }
 
   if (isError || !user) {
@@ -61,16 +59,12 @@ export function UserDetailBanner({ userId }: UserDetailBannerProps) {
                 <Mail className="h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">{user.email}</span>
               </a>
-
             </div>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 border-t pt-3 lg:border-t-0 lg:pt-0">
-          <span className="inline-flex items-center gap-1.5 rounded-full border bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-            <Shield className="h-3.5 w-3.5 text-primary" />
-            {user.role}
-          </span>
+          <UserRoleBadge role={user.role} showIcon />
 
           {user.isPublic ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700">

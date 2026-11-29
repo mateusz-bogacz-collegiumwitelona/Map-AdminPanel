@@ -1,3 +1,8 @@
+import type { BasicListParams } from "~/types/list";
+
+export type UserSortField =
+  "createdAt" | "updatedAt" | "firstName" | "lastName" | "email";
+
 export type UserDetailResponse = {
   id: string;
   firstName: string;
@@ -5,4 +10,20 @@ export type UserDetailResponse = {
   email: string;
   role: string;
   isPublic: boolean;
-}
+};
+
+export type UserListParam = BasicListParams & {
+  includeBanned?: boolean;
+  includeAdmins?: boolean;
+};
+
+export type UserListItem = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+  isBanned: boolean;
+  bannedUntil?: string | null;
+  createdAt: string;
+  updatedAt?: string | null;
+};
