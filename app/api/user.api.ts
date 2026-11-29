@@ -64,3 +64,7 @@ export async function getUserReportList(
   );
   return data.data;
 }
+
+export async function unbanUser(userId: string) : Promise<void> {
+  await api.post<ApiResult>(`api/ban/unban/${userId}`);
+}

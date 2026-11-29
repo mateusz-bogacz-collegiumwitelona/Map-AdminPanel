@@ -1,12 +1,17 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import {
   getUserBanDetail,
   getUserDetail,
   getUserReportList,
   getUsers,
+  unbanUser,
 } from "~/api/user.api";
 import type { UserListParam } from "~/types/user";
-import { reportKeys } from "~/hooks/use-reports";
 import type { SimpleListParams } from "~/types/list";
 
 export const userKeys = {
@@ -51,5 +56,16 @@ export function useGetUserReportList(
     queryFn: () => getUserReportList(userId!, params),
     enabled: Boolean(userId),
     placeholderData: keepPreviousData,
+  });
+}
+
+export function useUnbanUserMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (userId: string) => unbanUser(userId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: userKeys.all });
+    },
   });
 }
