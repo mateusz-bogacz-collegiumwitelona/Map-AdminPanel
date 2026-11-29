@@ -59,7 +59,7 @@ export default function ReportList() {
             const row = info.row.original;
             return (
               <Link
-                to={`/users/${row.reportedUserId}`}
+                to={`/user/${row.reportedUserId}`}
                 className="font-medium whitespace-nowrap text-foreground underline-offset-4 hover:text-primary hover:underline"
               >
                 {row.firstName} {row.lastName}
