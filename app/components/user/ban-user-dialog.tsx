@@ -12,25 +12,16 @@ import {
 } from "~/components/ui/dialog";
 import { Label } from "~/components/ui/label";
 import { useBanUserMutation } from "~/hooks/use-user";
-import {
-  isValidGuid,
-  validateBanDurationDays,
-  validateBanReason,
-} from "~/lib/validators/ban.validator";
+import { validateBanReason } from "~/lib/validators/ban.validator";
 
 const BAN_DURATION_OPTIONS = [
-  { value: "1", days: 1, timeSpan: "1.00:00:00", label: "24 godziny" },
-  { value: "3", days: 3, timeSpan: "3.00:00:00", label: "3 dni" },
-  { value: "7", days: 7, timeSpan: "7.00:00:00", label: "7 dni" },
-  { value: "14", days: 14, timeSpan: "14.00:00:00", label: "14 dni" },
-  { value: "30", days: 30, timeSpan: "30.00:00:00", label: "30 dni" },
-  {
-    value: "365",
-    days: 365,
-    timeSpan: "365.00:00:00",
-    label: "365 dni (maks.)",
-  },
-  { value: "permanent", days: null, timeSpan: null, label: "Permanentnie" },
+  { value: "1", timeSpan: "1.00:00:00", label: "24 godziny" },
+  { value: "3", timeSpan: "3.00:00:00", label: "3 dni" },
+  { value: "7", timeSpan: "7.00:00:00", label: "7 dni" },
+  { value: "14", timeSpan: "14.00:00:00", label: "14 dni" },
+  { value: "30", timeSpan: "30.00:00:00", label: "30 dni" },
+  { value: "365", timeSpan: "365.00:00:00", label: "365 dni (maks.)" },
+  { value: "permanent", timeSpan: null, label: "Permanentnie" },
 ] as const;
 
 type BanUserDialogProps = {
@@ -43,7 +34,7 @@ export function BanUserDialog({
   userId,
   open,
   onOpenChange,
-}: BanUserDialogProps) {
+}: Readonly<BanUserDialogProps>) {
   const { mutate: banUser, isPending, error, reset } = useBanUserMutation();
 
   const [selectedOption, setSelectedOption] = useState<string>("7");
@@ -55,12 +46,8 @@ export function BanUserDialog({
     BAN_DURATION_OPTIONS[2];
 
   const reasonError = validateBanReason(reason);
-  const durationError = validateBanDurationDays(currentOption.days);
-  const guidError = !isValidGuid(userId)
-    ? "Nieprawidłowy identyfikator użytkownika."
-    : null;
 
-  const isFormValid = !reasonError && !durationError && !guidError;
+  const isFormValid = !reasonError;
 
   const resetForm = () => {
     setSelectedOption("7");
@@ -76,7 +63,7 @@ export function BanUserDialog({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setTouched(true);
 
@@ -128,9 +115,6 @@ export function BanUserDialog({
                   </option>
                 ))}
               </select>
-              {touched && durationError && (
-                <p className="text-xs text-destructive">{durationError}</p>
-              )}
             </div>
 
             <div className="space-y-1.5">
@@ -156,16 +140,12 @@ export function BanUserDialog({
                 onBlur={() => setTouched(true)}
                 disabled={isPending}
                 placeholder="Opisz powód nałożenia blokady (5–500 znaków)..."
-                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-xs placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               />
               {touched && reasonError && (
                 <p className="text-xs text-destructive">{reasonError}</p>
               )}
             </div>
-
-            {guidError && (
-              <p className="text-xs text-destructive">{guidError}</p>
-            )}
 
             <QueryErrorBanner
               error={error}

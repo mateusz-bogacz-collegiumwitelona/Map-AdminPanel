@@ -11,7 +11,7 @@ import { QueryErrorBanner } from "~/components/basic/query-error-banner";
 import { LoadingBanner } from "~/components/basic/loading-banner";
 import { Button } from "~/components/ui/button";
 import { UnbanUserDialog } from "~/components/user/unban-user-dialog";
-import { useGetUserBanDetail } from "~/hooks/use-user";
+import { useGetUserBanDetail, useGetUserDetail } from "~/hooks/use-user";
 import { formatDateTime } from "~/lib/date";
 import { BanUserDialog } from "~/components/user/ban-user-dialog";
 
@@ -24,6 +24,9 @@ export function UserBanDetailCard({ userId }: UserBanDetailCardProps) {
 
   const [banDialogOpen, setBanDialogOpen] = useState(false);
   const [unbanDialogOpen, setUnbanDialogOpen] = useState(false);
+
+  const { data: user } = useGetUserDetail(userId);
+  const isAdmin = user?.role.toLowerCase() === "admin";
 
   if (isLoading) {
     return <LoadingBanner />;
@@ -55,17 +58,23 @@ export function UserBanDetailCard({ userId }: UserBanDetailCardProps) {
             </span>
           </div>
 
-          <div className="mt-4 border-t pt-4">
-            <Button
-              type="button"
-              variant="destructive"
-              className="w-full gap-2"
-              onClick={() => setBanDialogOpen(true)}
-            >
-              <ShieldAlert className="h-4 w-4" />
-              Zablokuj użytkownika
-            </Button>
-          </div>
+          {!isAdmin ? (
+            <div className="mt-4 border-t pt-4">
+              <Button
+                type="button"
+                variant="destructive"
+                className="w-full gap-2"
+                onClick={() => setBanDialogOpen(true)}
+              >
+                <ShieldAlert className="h-4 w-4" />
+                Zablokuj użytkownika
+              </Button>
+            </div>
+          ) : (
+            <p className="mt-3 border-t pt-3 text-xs text-muted-foreground">
+              Konta administratorów nie podlegają blokadzie.
+            </p>
+          )}
         </section>
 
         <BanUserDialog

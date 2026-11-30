@@ -35,7 +35,7 @@ export async function getUserDetail(
   userId: string,
 ): Promise<UserDetailResponse> {
   const { data } = await api.get<ApiResult<UserDetailResponse>>(
-    `api/user/detail/${userId}`,
+    `/api/user/detail/${userId}`,
   );
   return data.data;
 }
@@ -44,7 +44,7 @@ export async function getUserBanDetail(
   userId: string,
 ): Promise<UserBanDetailResponse> {
   const { data } = await api.get<ApiResult<UserBanDetailResponse>>(
-    `api/user/detail/${userId}/ban`,
+    `/api/user/detail/${userId}/ban`,
   );
   return data.data;
 }
@@ -54,7 +54,7 @@ export async function getUserReportList(
   params: SimpleListParams,
 ): Promise<PagedResult<UserReportListItem>> {
   const { data } = await api.get<ApiResult<PagedResult<UserReportListItem>>>(
-    `api/user/detail/${userId}/report`,
+    `/api/user/detail/${userId}/report`,
     {
       params: {
         pageNumber: params.pageNumber,
@@ -68,11 +68,11 @@ export async function getUserReportList(
 }
 
 export async function unbanUser(userId: string): Promise<void> {
-  await api.post<ApiResult>(`api/ban/unban/${userId}`);
+  await api.post<ApiResult>(`/api/ban/unban/${userId}`);
 }
 
 export async function banUser(payload: BanUserRequest): Promise<void> {
-  await api.post<ApiResult>("api/ban/ban", {
+  await api.post<ApiResult>("/api/ban/ban", {
     userId: payload.userId,
     reason: payload.reason.trim(),
     duration: payload.duration,

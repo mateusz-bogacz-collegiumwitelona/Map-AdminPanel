@@ -68,7 +68,7 @@ export default function UserList() {
             const row = info.row.original;
             return (
               <Link
-                to={`/user/${row.id}`}
+                to={`/users/${row.id}`}
                 className="font-medium whitespace-nowrap text-foreground underline-offset-4 hover:text-primary hover:underline"
               >
                 {row.firstName} {row.lastName}
@@ -123,7 +123,7 @@ export default function UserList() {
           header: "Akcje",
           cell: (info) => (
             <Link
-              to={`/user/${info.row.original.id}`}
+              to={`/users/${info.row.original.id}`}
               className="font-medium whitespace-nowrap text-primary underline-offset-4 hover:underline"
             >
               Szczegóły
@@ -164,7 +164,7 @@ export default function UserList() {
               setSearchTerm(e.target.value);
               setPageNumber(1);
             }}
-            placeholder="Wyszukaj (Imię, Nazwisko, Email, Rola)..."
+            placeholder="Wyszukaj (Imię, Nazwisko, Email)..."
             aria-label="Wyszukaj użytkowników"
           />
         </div>
