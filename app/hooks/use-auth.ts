@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
-import { login, logout } from "~/api/auth.api";
+import { login, logout, setNewAdminPassword} from "~/api/auth.api";
 import { accessDeniedError, AuthError, toAuthError } from "~/lib/auth-mapper";
 import { clearSession, getSession, isAdmin, setSession } from "~/lib/auth";
-import type { AuthSession, LoginPayload } from "~/types/auth";
+import type { AuthSession, LoginPayload, SetNewAdminPasswordPayload} from "~/types/auth";
 
 export function useLoginMutation() {
   const navigate = useNavigate();
@@ -38,6 +38,16 @@ export function useLogoutMutation() {
     onSuccess: () => {
       clearSession();
       navigate("/login", { replace: true });
+    },
+  });
+}
+
+export function useSetNewAdminPasswordMutation() {
+  return useMutation<void, AuthError, SetNewAdminPasswordPayload>({
+    mutationFn: async (payload) => {
+      await setNewAdminPassword(payload).catch((error) => {
+        throw toAuthError(error);
+      });
     },
   });
 }
