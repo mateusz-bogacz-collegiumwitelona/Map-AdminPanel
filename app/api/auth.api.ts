@@ -17,5 +17,5 @@ export async function logout(refreshToken: string) {
 export async function setNewAdminPassword(
   payload: SetNewAdminPasswordPayload,
 ) {
-  await api.post<ApiResult>("/api/admin/set-new-password", payload);
+  await api.post<ApiResult>("/api/admin/password-reset", payload);
 }
