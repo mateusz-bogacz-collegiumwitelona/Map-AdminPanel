@@ -5,6 +5,7 @@ import { useLogoutMutation } from "~/hooks/use-auth";
 const NAV_ITEMS = [
   { to: "/", label: "Panel główny", end: true },
   { to: "/reports", label: "Zgłoszenia", end: false },
+  { to: "/admins", label: "Administratorzy", end: false },
 ] as const;
 
 export function Header() {
