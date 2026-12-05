@@ -6,6 +6,7 @@ import {
 } from "@tanstack/react-query";
 import { getReportDetail, getReports, resolveReport } from "~/api/report.api";
 import type { ReportListParams, ResolveReportPayload } from "~/types/report";
+import { userKeys } from "~/hooks/use-user";
 
 export const reportKeys = {
   all: ["reports"] as const,
@@ -40,6 +41,7 @@ export function useResolveReportMutation() {
       queryClient.invalidateQueries({
         queryKey: reportKeys.detail(variables.id),
       });
+      queryClient.invalidateQueries({ queryKey: userKeys.all });
     },
   });
 }

@@ -4,6 +4,7 @@ import { useLogoutMutation } from "~/hooks/use-auth";
 
 const NAV_ITEMS = [
   { to: "/", label: "Panel główny", end: true },
+  { to: "/users", label: "Użytkownicy", end: false },
   { to: "/reports", label: "Zgłoszenia", end: false },
 ] as const;
 
