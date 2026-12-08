@@ -44,7 +44,8 @@ export const ERROR_CODE_MESSAGES = {
   VER_001: "Podany kod weryfikacyjny jest nieprawidłowy.",
   VER_002: "Kod weryfikacyjny wygasł. Wygeneruj nowy kod.",
   VER_003: "Przekroczono maksymalną liczbę prób weryfikacji.",
-  VER_004: "Link resetujący jest nieprawidłowy, wygasł lub został już użyty. Poproś o wysłanie nowego linku.",
+  VER_004:
+    "Link resetujący jest nieprawidłowy, wygasł lub został już użyty. Poproś o wysłanie nowego linku.",
 
   // Ban / Report
   BAN_001: "Powód zgłoszenia nie może być pusty.",

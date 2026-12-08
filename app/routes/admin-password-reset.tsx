@@ -1,33 +1,14 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { Button } from "~/components/ui/button";
+import { Button, buttonVariants } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { useSetNewAdminPasswordMutation } from "~/hooks/use-auth";
-import { buttonVariants } from "~/components/ui/button";
+import { passwordRequirements } from "~/lib/password-requirements";
 
 export function meta() {
   return [{ title: "Reset password | Admin Panel" }];
 }
-
-const passwordRequirements = [
-  {
-    label: "At least 8 characters",
-    isValid: (value: string) => value.length >= 8,
-  },
-  {
-    label: "At least one uppercase letter",
-    isValid: (value: string) => /[A-Z]/.test(value),
-  },
-  {
-    label: "At least one number",
-    isValid: (value: string) => /[0-9]/.test(value),
-  },
-  {
-    label: "At least one special character",
-    isValid: (value: string) => /[\W_]/.test(value),
-  },
-];
 
 export default function AdminPasswordReset() {
   const [searchParams] = useSearchParams();
@@ -157,9 +138,7 @@ export default function AdminPasswordReset() {
             autoComplete="new-password"
             value={confirmPassword}
             onChange={(event) => setConfirmPassword(event.target.value)}
-            aria-invalid={
-              confirmPassword.length > 0 && !passwordsMatch
-            }
+            aria-invalid={confirmPassword.length > 0 && !passwordsMatch}
             required
           />
           {confirmPassword.length > 0 && !passwordsMatch && (
@@ -190,9 +169,7 @@ export default function AdminPasswordReset() {
 
         <Button
           type="submit"
-          disabled={
-            isPending || !meetsPasswordRequirements || !passwordsMatch
-          }
+          disabled={isPending || !meetsPasswordRequirements || !passwordsMatch}
         >
           {isPending ? "Updating password..." : "Set new password"}
         </Button>
