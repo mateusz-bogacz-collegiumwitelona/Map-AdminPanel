@@ -10,3 +10,9 @@ export type AuthSession = {
   accessTokenExpiration: string;
   refreshToken: string;
 };
+
+export type SetNewAdminPasswordPayload = {
+  email: string;
+  token: string;
+  newPassword: string;
+};
