@@ -1,3 +1,5 @@
+import type { BasicListParams } from "~/types/list";
+
 export type ReportStatus = "Pending" | "Approved" | "Rejected";
 
 export type ReportListItem = {
@@ -11,12 +13,7 @@ export type ReportListItem = {
   resolvedAt: string | null;
 };
 
-export type ReportListParams = {
-  pageNumber?: number;
-  pageSize?: number;
-  sortBy?: string;
-  sortDescending?: boolean;
-  searchTerm?: string;
+export type ReportListParams = BasicListParams & {
   isShowAll?: boolean;
 };
 
