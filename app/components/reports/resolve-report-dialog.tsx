@@ -16,7 +16,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "~/components/ui/popover";
-import { QueryErrorBanner } from "~/components/error/query-error-banner";
+import { QueryErrorBanner } from "~/components/basic/query-error-banner";
 import { useResolveReportMutation } from "~/hooks/use-reports";
 import {
   formatDate,

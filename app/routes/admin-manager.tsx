@@ -16,16 +16,16 @@ import {
 import { useLoaderData } from "react-router";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
-import { QueryErrorBanner } from "~/components/error/query-error-banner";
+import { QueryErrorBanner } from "~/components/basic/query-error-banner";
 import { ResponsiveDataTable } from "~/components/table/responsive-data-table";
 import { formatDateTime } from "~/lib/date";
 import { getSession } from "~/lib/auth";
 import { useDebounce } from "~/hooks/use-debounce";
 import { useAdminsList } from "~/hooks/use-admin";
-import { AdminAddModal } from "~/modals/admin-add-modal";
-import { AdminDeleteModal } from "~/modals/admin-delete-modal";
-import { AdminEditModal } from "~/modals/admin-edit-modal";
-import { AdminResetPasswordModal } from "~/modals/admin-reset-password-modal";
+import { AdminAddDialog } from "~/components/admin/admin-add-dialog";
+import { AdminDeleteDialog } from "~/components/admin/admin-delete-dialog";
+import { AdminEditDialog } from "~/components/admin/admin-edit-dialog";
+import { AdminResetPasswordDialog } from "~/components/admin/admin-reset-password-dialog";
 import type { AdminAccount } from "~/types/admin";
 
 export function meta() {
@@ -60,13 +60,7 @@ export default function AdminManager() {
 
   const debouncedSearch = useDebounce(searchTerm, 300);
 
-  const {
-    data,
-    isLoading,
-    isFetching,
-    isError,
-    error,
-  } = useAdminsList({
+  const { data, isLoading, isFetching, isError, error } = useAdminsList({
     pageNumber,
     pageSize,
     searchTerm: debouncedSearch,
@@ -140,20 +134,20 @@ export default function AdminManager() {
                 </Button>
 
                 {!isCurrentAdmin && (
-                    <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={() => {
-                        setSelectedAdmin(admin);
-                        setSelectedAction("reset");
-                        }}
-                        aria-label={`Wyślij link resetujący do ${admin.email}`}
-                    >
-                        <RotateCcw />
-                        Reset hasła
-                    </Button>
-                    )}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setSelectedAdmin(admin);
+                      setSelectedAction("reset");
+                    }}
+                    aria-label={`Wyślij link resetujący do ${admin.email}`}
+                  >
+                    <RotateCcw />
+                    Reset hasła
+                  </Button>
+                )}
 
                 {!isCurrentAdmin && (
                   <Button
@@ -245,11 +239,7 @@ export default function AdminManager() {
               }}
               aria-label={sortDescending ? "Sortuj rosnąco" : "Sortuj malejąco"}
             >
-              {sortDescending ? (
-                <ArrowDownWideNarrow />
-              ) : (
-                <ArrowUpNarrowWide />
-              )}
+              {sortDescending ? <ArrowDownWideNarrow /> : <ArrowUpNarrowWide />}
             </Button>
           </div>
         </div>
@@ -296,13 +286,13 @@ export default function AdminManager() {
         </div>
       )}
 
-      <AdminAddModal
+      <AdminAddDialog
         open={isAddOpen}
         onOpenChange={setIsAddOpen}
         onSuccess={showSuccessToast}
       />
 
-      <AdminEditModal
+      <AdminEditDialog
         admin={selectedAdmin}
         open={selectedAction === "edit"}
         onOpenChange={(open) => {
@@ -311,7 +301,7 @@ export default function AdminManager() {
         onSuccess={showSuccessToast}
       />
 
-      <AdminResetPasswordModal
+      <AdminResetPasswordDialog
         admin={selectedAdmin}
         open={selectedAction === "reset"}
         onOpenChange={(open) => {
@@ -320,7 +310,7 @@ export default function AdminManager() {
         onSuccess={showSuccessToast}
       />
 
-      <AdminDeleteModal
+      <AdminDeleteDialog
         admin={selectedAdmin}
         open={selectedAction === "delete"}
         onOpenChange={(open) => {

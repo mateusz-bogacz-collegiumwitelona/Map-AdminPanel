@@ -5,19 +5,19 @@ export type PasswordRequirement = {
 
 export const passwordRequirements: PasswordRequirement[] = [
   {
-    label: "At least 8 characters",
+    label: "Co najmniej 8 znaków",
     isValid: (value) => value.length >= 8,
   },
   {
-    label: "At least one uppercase letter",
+    label: "Co najmniej jedna wielka litera",
     isValid: (value) => /[A-Z]/.test(value),
   },
   {
-    label: "At least one number",
+    label: "Co najmniej jedna cyfra",
     isValid: (value) => /[0-9]/.test(value),
   },
   {
-    label: "At least one special character",
+    label: "Co najmniej jeden znak specjalny",
     isValid: (value) => /[\W_]/.test(value),
   },
 ];

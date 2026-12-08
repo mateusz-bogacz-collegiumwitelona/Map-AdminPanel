@@ -10,7 +10,7 @@ import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { ResponsiveDataTable } from "~/components/table/responsive-data-table";
-import { QueryErrorBanner } from "~/components/error/query-error-banner";
+import { QueryErrorBanner } from "~/components/basic/query-error-banner";
 import { ReportStatusBadge } from "~/components/reports/report-status-badge";
 import { ReportDetailDialog } from "~/components/reports/report-detail-dialog";
 import { useReportsList } from "~/hooks/use-reports";

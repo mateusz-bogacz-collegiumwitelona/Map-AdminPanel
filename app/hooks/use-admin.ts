@@ -20,7 +20,8 @@ import type {
 
 export const adminKeys = {
   all: ["admins"] as const,
-  list: (params: AdminListParams) => [...adminKeys.all, "list", params] as const,
+  list: (params: AdminListParams) =>
+    [...adminKeys.all, "list", params] as const,
 };
 
 export function useAdminsList(params: AdminListParams) {

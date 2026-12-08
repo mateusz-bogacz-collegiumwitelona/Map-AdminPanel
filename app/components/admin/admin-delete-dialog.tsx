@@ -7,23 +7,23 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog";
-import { useTriggerAdminPasswordResetMutation } from "~/hooks/use-admin";
+import { useDeleteAdminMutation } from "~/hooks/use-admin";
 import type { AdminAccount } from "~/types/admin";
 
-type AdminResetPasswordModalProps = {
+type AdminDeleteDialogProps = {
   admin: AdminAccount | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSuccess: (message: string) => void;
 };
 
-export function AdminResetPasswordModal({
+export function AdminDeleteDialog({
   admin,
   open,
   onOpenChange,
   onSuccess,
-}: AdminResetPasswordModalProps) {
-  const resetPasswordMutation = useTriggerAdminPasswordResetMutation();
+}: AdminDeleteDialogProps) {
+  const deleteAdminMutation = useDeleteAdminMutation();
 
   if (!admin) {
     return null;
@@ -31,11 +31,11 @@ export function AdminResetPasswordModal({
 
   const selectedAdmin = admin;
 
-  function handleConfirm() {
-    resetPasswordMutation.mutate(selectedAdmin.id, {
+  function handleDelete() {
+    deleteAdminMutation.mutate(selectedAdmin.id, {
       onSuccess: () => {
         onOpenChange(false);
-        onSuccess(`Wysłano email z linkiem resetującym na ${selectedAdmin.email}.`);
+        onSuccess("Konto administratora zostało trwale usunięte.");
       },
     });
   }
@@ -44,16 +44,20 @@ export function AdminResetPasswordModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Wyślij link do resetu hasła</DialogTitle>
+          <DialogTitle>Usuń administratora</DialogTitle>
           <DialogDescription>
-            Czy na pewno wysłać email z linkiem do zmiany hasła do{" "}
-            <strong>{admin.email}</strong>?
+            Czy na pewno chcesz trwale usunąć konto{" "}
+            <strong>
+              {admin.firstName} {admin.lastName}
+            </strong>{" "}
+            ({admin.email})? Dane tego konta zostaną usunięte i nie będzie można
+            ich przywrócić.
           </DialogDescription>
         </DialogHeader>
 
-        {resetPasswordMutation.error && (
+        {deleteAdminMutation.error && (
           <div role="alert" className="text-sm text-destructive">
-            {resetPasswordMutation.error.message}
+            {deleteAdminMutation.error.message}
           </div>
         )}
 
@@ -67,10 +71,11 @@ export function AdminResetPasswordModal({
           </Button>
           <Button
             type="button"
-            onClick={handleConfirm}
-            disabled={resetPasswordMutation.isPending}
+            variant="destructive"
+            onClick={handleDelete}
+            disabled={deleteAdminMutation.isPending}
           >
-            {resetPasswordMutation.isPending ? "Wysyłanie..." : "Tak, wyślij"}
+            {deleteAdminMutation.isPending ? "Usuwanie..." : "Usuń konto"}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog";
-import { QueryErrorBanner } from "~/components/error/query-error-banner";
+import { QueryErrorBanner } from "~/components/basic/query-error-banner";
 import { ReportStatusBadge } from "~/components/reports/report-status-badge";
 import { ResolveReportDialog } from "~/components/reports/resolve-report-dialog";
 import { useReportDetail } from "~/hooks/use-reports";

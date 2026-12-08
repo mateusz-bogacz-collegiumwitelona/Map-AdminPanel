@@ -26,9 +26,7 @@ export async function getAdmins(
   return data.data;
 }
 
-export async function createAdmin(
-  payload: CreateAdminPayload,
-): Promise<void> {
+export async function createAdmin(payload: CreateAdminPayload): Promise<void> {
   await api.post<ApiResult>("/api/admin", payload);
 }
 

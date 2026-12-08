@@ -13,19 +13,19 @@ import { Label } from "~/components/ui/label";
 import { useEditAdminMutation } from "~/hooks/use-admin";
 import type { AdminAccount, EditAdminPayload } from "~/types/admin";
 
-type AdminEditModalProps = {
+type AdminEditDialogProps = {
   admin: AdminAccount | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSuccess: (message: string) => void;
 };
 
-export function AdminEditModal({
+export function AdminEditDialog({
   admin,
   open,
   onOpenChange,
   onSuccess,
-}: AdminEditModalProps) {
+}: AdminEditDialogProps) {
   const editAdminMutation = useEditAdminMutation();
 
   const [firstName, setFirstName] = useState("");
@@ -73,7 +73,9 @@ export function AdminEditModal({
       {
         onSuccess: () => {
           onOpenChange(false);
-          onSuccess("Dane administratora zostały zmienione. Wysłano powiadomienie email.");
+          onSuccess(
+            "Dane administratora zostały zmienione. Wysłano powiadomienie email.",
+          );
         },
       },
     );

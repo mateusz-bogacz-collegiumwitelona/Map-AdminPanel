@@ -11,28 +11,19 @@ import {
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { useCreateAdminMutation } from "~/hooks/use-admin";
+import { passwordRequirements } from "~/lib/password-requirements";
 
-type AdminAddModalProps = {
+type AdminAddDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSuccess: (message: string) => void;
 };
 
-const passwordRequirements = [
-  { label: "Co najmniej 8 znaków", valid: (value: string) => value.length >= 8 },
-  { label: "Wielka litera", valid: (value: string) => /[A-Z]/.test(value) },
-  { label: "Cyfra", valid: (value: string) => /[0-9]/.test(value) },
-  {
-    label: "Znak specjalny",
-    valid: (value: string) => /[\W_]/.test(value),
-  },
-];
-
-export function AdminAddModal({
+export function AdminAddDialog({
   open,
   onOpenChange,
   onSuccess,
-}: AdminAddModalProps) {
+}: AdminAddDialogProps) {
   const createAdminMutation = useCreateAdminMutation();
 
   const [firstName, setFirstName] = useState("");
@@ -42,7 +33,7 @@ export function AdminAddModal({
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const passwordIsValid = passwordRequirements.every((rule) =>
-    rule.valid(password),
+    rule.isValid(password),
   );
   const passwordsMatch =
     confirmPassword.length > 0 && password === confirmPassword;
@@ -146,12 +137,14 @@ export function AdminAddModal({
             />
             <ul className="space-y-1 text-xs text-muted-foreground">
               {passwordRequirements.map((rule) => {
-                const valid = rule.valid(password);
+                const valid = rule.isValid(password);
 
                 return (
                   <li
                     key={rule.label}
-                    className={valid ? "text-green-700 dark:text-green-400" : ""}
+                    className={
+                      valid ? "text-green-700 dark:text-green-400" : ""
+                    }
                   >
                     {valid ? "✓" : "•"} {rule.label}
                   </li>
