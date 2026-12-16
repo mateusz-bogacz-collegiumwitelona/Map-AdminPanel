@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import { Button } from "~/components/ui/button";
 import {
   Dialog,
@@ -13,20 +13,21 @@ import { Label } from "~/components/ui/label";
 import { useEditAdminMutation } from "~/hooks/use-admin";
 import type { AdminAccount, EditAdminPayload } from "~/types/admin";
 
-type AdminEditDialogProps = {
+type AdminEditDialogProps = Readonly<{
   admin: AdminAccount | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSuccess: (message: string) => void;
-};
+}>;
 
 export function AdminEditDialog({
   admin,
   open,
   onOpenChange,
   onSuccess,
-}: AdminEditDialogProps) {
+}: Readonly<AdminEditDialogProps>) {
   const editAdminMutation = useEditAdminMutation();
+  const { reset: resetEditMutation } = editAdminMutation;
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -37,9 +38,9 @@ export function AdminEditDialog({
       setFirstName(admin.firstName);
       setLastName(admin.lastName);
       setEmail(admin.email);
-      editAdminMutation.reset();
+      resetEditMutation();
     }
-  }, [admin, open]);
+  }, [admin, open, resetEditMutation]);
 
   if (!admin) {
     return null;
@@ -61,7 +62,7 @@ export function AdminEditDialog({
 
   const hasChanges = Object.keys(payload).length > 0;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (!hasChanges) {

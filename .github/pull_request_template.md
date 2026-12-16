@@ -1,3 +1,5 @@
+<!-- Tytuł PR-a musi mieć format: [#NUMER] Admin Panel: Krótki opis -->
+
 ## Overview
 
 <!-- 2-4 zdania: co ten PR wprowadza/zmienia i dlaczego (kontekst, problem, cel). -->
@@ -23,3 +25,7 @@
 None
 
 ## Acceptance Criteria / Testing
+
+- [ ] Kod buduje się bez ostrzeżeń
+- [ ] Wszystkie testy przechodzą lokalnie i w CI
+- [ ] Self-review wykonany
